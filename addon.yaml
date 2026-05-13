@@ -1,0 +1,35 @@
+title: "Addon Creator"
+description: >
+  Describe the DocumentCloud addon you want and this tool will generate the code,
+  create a GitHub repository, and connect it to your DocumentCloud account.
+  Requires a GitHub Personal Access Token with `repo` scope.
+type: object
+
+documents: false
+
+properties:
+  addon_name:
+    title: "Addon name"
+    description: >
+      A short slug for the new addon repo (lowercase letters, numbers, hyphens).
+      Example: my-redaction-checker
+    type: string
+
+  addon_description:
+    title: "What should the addon do?"
+    description: >
+      Describe in plain English what you want the addon to do. Be as specific as
+      possible — mention document types, data sources, outputs, etc.
+    type: string
+
+  github_token:
+    title: "GitHub Personal Access Token"
+    description: >
+      A GitHub PAT with `repo` scope so the addon can create a repository on your
+      account. Generate one at https://github.com/settings/tokens
+    type: string
+
+required:
+  - addon_name
+  - addon_description
+  - github_token

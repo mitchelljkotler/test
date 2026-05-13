@@ -1,0 +1,39 @@
+name: Add-On
+on:
+  workflow_dispatch:
+    inputs:
+      documents:
+        description: "Serialized list of selected document IDs"
+        required: false
+      query:
+        description: "DocumentCloud search query"
+        required: false
+      data:
+        description: "Serialized add-on form data"
+        required: false
+      token:
+        description: "DC access token"
+        required: false
+      refresh_token:
+        description: "DC refresh token"
+        required: false
+
+jobs:
+  addon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run add-on
+        env:
+          DC_TOKEN: ${{ inputs.token }}
+          DC_REFRESH_TOKEN: ${{ inputs.refresh_token }}
+          DOCUMENTS: ${{ inputs.documents }}
+          QUERY: ${{ inputs.query }}
+          DATA: ${{ inputs.data }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python main.py
